@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b1d3d714811b4a978f7875fd1be9d1c, type: 3}
+  m_Name: CardSkin
+  m_EditorClassIdentifier: Sqen.Game::Sqen.CardSkin
+  playingCardFrame: {fileID: 0}
+  spade: {fileID: 0}
+  heart: {fileID: 0}
+  diamond: {fileID: 0}
+  club: {fileID: 0}
+  frameG: {fileID: 0}
+  frameC: {fileID: 0}
+  frameR: {fileID: 0}
+  frameSR: {fileID: 0}
+  frameSSR: {fileID: 0}

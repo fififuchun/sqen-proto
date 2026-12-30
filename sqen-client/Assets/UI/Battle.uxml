@@ -1,43 +1,97 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Battle.uss" />
     <ui:VisualElement name="root" class="root">
-        <ui:VisualElement class="main">
-            <ui:VisualElement class="panel side">
+        <!-- 1920×1080 の固定サイズ。画面の比率が違うときは余白ができる -->
+        <ui:VisualElement name="stage" class="stage">
+            <ui:VisualElement class="panel special-panel">
                 <ui:Label name="special-title" class="title" />
                 <ui:ScrollView name="special-list" class="grow" />
             </ui:VisualElement>
+
             <ui:VisualElement class="center">
-                <ui:VisualElement class="panel enemy">
+                <ui:VisualElement class="enemy">
                     <ui:Label name="enemy-name" class="enemy-name" />
-                    <ui:VisualElement class="bar"><ui:VisualElement name="enemy-hp-fill" class="bar-fill enemy-fill" /></ui:VisualElement>
-                    <ui:Label name="enemy-hp" />
-                    <ui:Label name="enemy-action" class="warning" />
+                    <ui:VisualElement class="bar enemy-bar">
+                        <ui:VisualElement name="enemy-hp-fill" class="bar-fill enemy-fill" />
+                        <ui:Label name="enemy-hp" class="bar-text" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row">
+                        <ui:Label name="enemy-attack" class="pill attack-pill" />
+                        <ui:Label name="enemy-action" class="pill action-pill" />
+                        <ui:Label name="enemy-charge" class="pill charge-pill" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement class="panel forecast">
-                    <ui:Label name="rank" class="rank" />
-                    <ui:Label name="damage" class="damage" />
-                    <ui:Label name="buff" class="note" />
-                </ui:VisualElement>
-                <ui:VisualElement name="prompt" class="panel prompt">
-                    <ui:Label name="prompt-text" />
+                <ui:VisualElement name="prompt" class="prompt">
+                    <ui:Label name="prompt-text" class="prompt-text" />
                     <ui:VisualElement name="prompt-buttons" class="row wrap" />
                 </ui:VisualElement>
-                <ui:VisualElement name="actions" class="row">
-                    <ui:Button name="attack" text="攻撃" class="action" />
-                    <ui:Button name="generate" text="カード生成" class="action" />
-                    <ui:Button name="defend" text="防御" class="action" />
+                <ui:VisualElement class="forecast">
+                    <ui:VisualElement>
+                        <ui:Label name="rank" class="rank" />
+                        <ui:Label name="buff" class="formula" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row damage-row">
+                        <ui:Label text="予想ダメージ" class="damage-caption" />
+                        <ui:Label name="damage" class="damage" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="hand" class="row hand" />
+                <ui:Button name="exchange" class="exchange" />
+                <ui:VisualElement class="row">
+                    <ui:Button name="attack" text="攻撃" class="action attack" />
+                    <ui:Button name="generate" text="カード生成" class="action generate" />
+                    <ui:Button name="defend" text="防御" class="action defend" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="panel side">
-                <ui:Label name="player-hp" class="title" />
-                <ui:VisualElement class="bar"><ui:VisualElement name="player-hp-fill" class="bar-fill player-fill" /></ui:VisualElement>
-                <ui:Label name="guard" class="note" />
+
+            <ui:VisualElement class="panel player-panel">
+                <ui:Label text="主人公" class="title" />
+                <ui:VisualElement class="bar">
+                    <ui:VisualElement name="player-hp-fill" class="bar-fill player-fill" />
+                    <ui:Label name="player-hp" class="bar-text" />
+                </ui:VisualElement>
+                <ui:Label name="guard" class="guard" />
+                <ui:Label text="アイテム" class="title" />
+                <ui:VisualElement name="items" class="items" />
                 <ui:ScrollView name="log" class="grow log" />
             </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement class="hand-area">
-            <ui:VisualElement name="hand" class="row" />
-            <ui:Button name="exchange" class="exchange" />
+
+            <ui:VisualElement name="result" class="overlay">
+                <ui:VisualElement class="result-header">
+                    <ui:Label name="result-title" class="enemy-name" />
+                    <ui:VisualElement class="row">
+                        <ui:Label name="result-wins" class="pill action-pill" />
+                        <ui:Label name="result-hp" class="pill hp-pill" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="result-body">
+                    <ui:VisualElement class="panel result-cards-panel">
+                        <ui:Label name="result-cards-title" class="title" />
+                        <ui:VisualElement name="result-cards" class="result-cards" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="result-side">
+                        <ui:VisualElement class="panel synthesis">
+                            <ui:Label text="2枚合成" class="title" />
+                            <ui:Label name="synthesis-materials" class="synthesis-text" />
+                            <ui:Label name="synthesis-odds" class="synthesis-text" />
+                            <ui:Label name="synthesis-message" class="synthesis-message" />
+                            <ui:VisualElement class="grow" />
+                            <ui:Button name="synthesize" text="合成する" class="synthesize" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="item-reward" class="panel item-reward">
+                            <ui:Label text="アイテム報酬（1 つ選ぶ）" class="title" />
+                            <ui:VisualElement name="item-offers" />
+                        </ui:VisualElement>
+                        <ui:Button name="next-battle" class="next-battle" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="game-over" class="overlay game-over">
+                <ui:Label text="ゲームオーバー" class="game-over-title" />
+                <ui:Label name="game-over-wins" class="enemy-name" />
+                <ui:Button name="restart" text="最初から遊ぶ" class="next-battle restart" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -3,10 +3,11 @@ using System.Collections.Generic;
 
 namespace Sqen
 {
-    /// <summary>主人公。HP と特殊カードは戦闘をまたいで残る。</summary>
+    /// <summary>主人公。HP・特殊カード・アイテムは戦闘をまたいで残る。</summary>
     public sealed class PlayerState
     {
         readonly List<SpecialCardData> specialCards;
+        readonly List<ItemData> items = new();
 
         public PlayerState(BattleConfig config)
         {
@@ -20,12 +21,15 @@ namespace Sqen
         public int Hp { get; private set; }
         public int SpecialCardLimit { get; }
         public IReadOnlyList<SpecialCardData> SpecialCards => specialCards;
+        public IReadOnlyList<ItemData> Items => items;
         public bool IsOverLimit => specialCards.Count > SpecialCardLimit;
 
         internal void TakeDamage(int amount) => Hp = Math.Max(0, Hp - amount);
         internal void Heal(int amount) => Hp = Math.Min(MaxHp, Hp + amount);
         internal void AddSpecialCard(SpecialCardData card) => specialCards.Add(card);
         internal void RemoveSpecialCardAt(int index) => specialCards.RemoveAt(index);
+        internal void AddItem(ItemData item) => items.Add(item);
+        internal void RemoveItem(ItemData item) => items.Remove(item);
     }
 
     public sealed class EnemyState

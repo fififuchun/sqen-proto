@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba56f381becf641af9cfb87f7f794f07, type: 3}
+  m_Name: GuardItem
+  m_EditorClassIdentifier: Sqen.Game::Sqen.ItemData
+  displayName: "\u9632\u5FA1\u30A2\u30A4\u30C6\u30E0"
+  description: "1T \u306E\u9593\u3001\u88AB\u30C0\u30E1\u30FC\u30B8 3 \u5272\u6E1B"
+  effects:
+  - kind: 8
+    value: 0.7
+    turns: 1
+    ignoresRestriction: 0

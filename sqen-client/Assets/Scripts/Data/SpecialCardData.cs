@@ -67,6 +67,8 @@ namespace Sqen
         [SerializeField] ExclusiveGroup exclusiveGroup;
         [SerializeField] List<CardEffect> effects = new();
 
+        /// <summary>アセットのファイル名をそのまま ID にする。</summary>
+        public string Id => name;
         public string DisplayName => displayName;
         public string Description => description;
         public Rarity Rarity => rarity;

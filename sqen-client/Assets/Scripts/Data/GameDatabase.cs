@@ -11,10 +11,16 @@ namespace Sqen
         [SerializeField] HandRankTable handRankTable;
         [SerializeField] List<SpecialCardData> specialCards = new();
         [SerializeField] List<EnemyData> enemies = new();
+        [SerializeField, Tooltip("小ループで連戦する敵")] EnemyData loopEnemy;
+        [SerializeField] List<ItemData> items = new();
+        [SerializeField] CardSkin cardSkin;
 
         public BattleConfig BattleConfig => battleConfig;
         public HandRankTable HandRankTable => handRankTable;
         public IReadOnlyList<SpecialCardData> SpecialCards => specialCards;
         public IReadOnlyList<EnemyData> Enemies => enemies;
+        public EnemyData LoopEnemy => loopEnemy;
+        public IReadOnlyList<ItemData> Items => items;
+        public CardSkin CardSkin => cardSkin;
     }
 }

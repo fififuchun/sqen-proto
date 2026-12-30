@@ -3,63 +3,57 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
+using static Sqen.UiParts;
 
 namespace Sqen
 {
-    /// <summary>バトル画面。ルールは Battle が持ち、ここは表示と入力だけを扱う。</summary>
+    /// <summary>バトル画面。ルールは GameRun と Battle が持ち、ここは表示と入力だけを扱う。</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class BattleScreen : MonoBehaviour
     {
-        // 素材のフォントが決まるまでは OS の日本語フォントを使う
-        static readonly string[] FontNames = { "Yu Gothic UI", "Meiryo", "Hiragino Sans", "Hiragino Kaku Gothic ProN" };
-
         [SerializeField] GameDatabase database;
 
         readonly SortedSet<int> selected = new();
-        IRandomSource random;
-        PlayerState player;
-        Battle battle;
+        GameRun run;
         VisualElement root;
-        // スタイルからの参照だけだと、シーンの読み込み後に未使用として破棄されて文字が消える
-        Font font;
+        ResultView resultView;
 
         // 特殊カードの対象を選んでいる間だけ入る
         Action<int> onHandClicked;
         bool isChoosing;
 
+        Battle Battle => run.Battle;
+        PlayerState Player => run.Player;
+
         void OnEnable()
         {
             root = GetComponent<UIDocument>().rootVisualElement;
-            font = Font.CreateDynamicFontFromOSFont(FontNames, 32);
-            root.style.unityFontDefinition = FontDefinition.FromFont(font);
 
-            root.Q<Button>("attack").clicked += () => Act(battle.Attack);
-            root.Q<Button>("generate").clicked += () => Act(battle.Generate);
-            root.Q<Button>("defend").clicked += () => Act(battle.Defend);
-            root.Q<Button>("exchange").clicked += () => Act(() => battle.Exchange(selected));
+            root.Q<Button>("attack").clicked += () => Act(Battle.Attack);
+            root.Q<Button>("generate").clicked += () => Act(Battle.Generate);
+            root.Q<Button>("defend").clicked += () => Act(Battle.Defend);
+            root.Q<Button>("exchange").clicked += () => Act(() => Battle.Exchange(selected));
 
-            random = new SystemRandomSource();
+            root.Q<Button>("restart").clicked += StartRun;
+            resultView = new ResultView(root.Q("result"), database, () => Act(run.StartNextBattle));
+
             StartRun();
         }
 
-        void OnDisable() => Destroy(font);
-
         void StartRun()
         {
-            player = new PlayerState(database.BattleConfig);
-            StartBattle();
-        }
-
-        void StartBattle()
-        {
-            EnemyData enemy = database.Enemies[random.NextIndex(database.Enemies.Count)];
-            battle = new Battle(database, player, enemy, random);
+            run = new GameRun(database, new SystemRandomSource());
             EndChoice();
         }
 
         void Act(Action action)
         {
             action();
+            if (Battle.Phase == BattlePhase.Won && !run.InResult)
+            {
+                run.EnterResult();
+                resultView.Show(run);
+            }
             EndChoice();
         }
 
@@ -80,78 +74,76 @@ namespace Sqen
             RefreshForecast();
             RefreshSpecialCards();
             RefreshHand();
+            RefreshItems();
             RefreshButtons();
             if (!isChoosing) ShowPhasePrompt();
+            root.SetVisible("result", run.InResult);
+            root.SetVisible("game-over", Battle.Phase == BattlePhase.Lost);
+            root.SetText("game-over-wins", $"{run.Wins} 勝");
         }
 
         void RefreshEnemy()
         {
-            EnemyState enemy = battle.Enemy;
-            SetText("enemy-name", enemy.Data.DisplayName);
-            SetText("enemy-hp", $"HP {enemy.Hp} / {enemy.Data.MaxHp}　攻撃力 {enemy.Data.Attack}");
-            string charge = enemy.ChargedDamage is int damage ? $"　強化中：次は {damage} ダメージ" : "";
-            SetText("enemy-action", $"敵の行動まで {enemy.TurnsUntilAction}{charge}");
-            SetBar("enemy-hp-fill", enemy.Hp, enemy.Data.MaxHp);
+            EnemyState enemy = Battle.Enemy;
+            root.SetText("enemy-name", enemy.Data.DisplayName);
+            root.SetText("enemy-hp", $"HP {enemy.Hp} / {enemy.Data.MaxHp}");
+            root.SetText("enemy-attack", $"攻撃力 {enemy.Data.Attack}");
+            root.SetText("enemy-action", $"敵の行動まで {enemy.TurnsUntilAction}");
+            root.SetText("enemy-charge", $"強化中：次は {enemy.ChargedDamage} ダメージ");
+            root.SetVisible("enemy-charge", enemy.ChargedDamage != null);
+            root.SetBar("enemy-hp-fill", enemy.Hp, enemy.Data.MaxHp);
         }
 
         void RefreshPlayer()
         {
-            SetText("player-hp", $"主人公 HP {player.Hp} / {player.MaxHp}");
-            SetBar("player-hp-fill", player.Hp, player.MaxHp);
+            root.SetText("player-hp", $"HP {Player.Hp} / {Player.MaxHp}");
+            root.SetBar("player-hp-fill", Player.Hp, Player.MaxHp);
 
             var guard = new List<string>();
-            if (battle.Guard.Multiplier != 1m) guard.Add($"被ダメ ×{battle.Guard.Multiplier:0.##}");
-            if (battle.Guard.NullifyCount > 0) guard.Add($"無効 {battle.Guard.NullifyCount} 回");
-            SetText("guard", string.Join("　", guard));
+            if (Battle.Guard.Multiplier != 1m) guard.Add($"被ダメ ×{Battle.Guard.Multiplier:0.##}");
+            if (Battle.Guard.NullifyCount > 0) guard.Add($"無効 {Battle.Guard.NullifyCount} 回");
+            root.SetText("guard", string.Join(" / ", guard));
 
             var log = root.Q<ScrollView>("log");
             log.Clear();
             // 新しいものを上に出す
-            foreach (string line in battle.Log.Reverse()) log.Add(new Label(line));
+            foreach (string line in Battle.Log.Reverse()) log.Add(new Label(line));
         }
 
         void RefreshForecast()
         {
-            SetText("rank", battle.CurrentRank.displayName);
-            SetText("damage", $"予想ダメージ {battle.ExpectedDamage}");
+            root.SetText("rank", Battle.CurrentRank.displayName);
+            root.SetText("damage", Battle.ExpectedDamage.ToString());
 
-            AttackBuff buff = battle.Buff;
-            var parts = new List<string> { $"基礎 {battle.CurrentRank.baseDamage}" };
+            AttackBuff buff = Battle.Buff;
+            var parts = new List<string> { $"基礎 {Battle.CurrentRank.baseDamage}" };
             if (buff.Addition != 0) parts.Add($"+{buff.Addition}");
             if (buff.Multiplier != 1m) parts.Add($"×{buff.Multiplier:0.##}");
             if (buff.HasRepeat) parts.Add($"{buff.RepeatCount} 回発動");
-            SetText("buff", string.Join(" / ", parts));
+            root.SetText("buff", string.Join(" / ", parts));
         }
 
         void RefreshSpecialCards()
         {
-            SetText("special-title", $"特殊カード {player.SpecialCards.Count} / {player.SpecialCardLimit}");
+            root.SetText("special-title", $"特殊カード {Player.SpecialCards.Count} / {Player.SpecialCardLimit}");
             var list = root.Q<ScrollView>("special-list");
             list.Clear();
-            for (int i = 0; i < player.SpecialCards.Count; i++) list.Add(CreateSpecialCard(i));
+            for (int i = 0; i < Player.SpecialCards.Count; i++) list.Add(CreateSpecialCard(i));
         }
 
         VisualElement CreateSpecialCard(int index)
         {
-            SpecialCardData card = player.SpecialCards[index];
+            SpecialCardData card = Player.SpecialCards[index];
             var item = new VisualElement { name = $"special-{index}" };
-            item.AddToClassList("special");
-            item.AddToClassList($"rarity-{card.Rarity}");
+            CardView.AddSpecialCard(item, card, database.CardSkin);
 
-            var title = new Label($"[{card.Rarity}] {card.DisplayName}");
-            title.AddToClassList("special-name");
-            item.Add(title);
-
-            bool canUse = battle.CanUse(card, out string reason);
-            bool showReason = !canUse && battle.Phase == BattlePhase.PlayerTurn;
-            var note = new Label(showReason ? $"{card.Description}\n{reason}" : card.Description);
-            note.AddToClassList("note");
-            item.Add(note);
+            bool canUse = Battle.CanUse(card, out string reason);
+            if (!canUse && Battle.Phase == BattlePhase.PlayerTurn) item.Add(CreateLabel(reason, "reason"));
 
             var buttons = new VisualElement();
             buttons.AddToClassList("special-buttons");
-            bool canDiscard = battle.Phase is BattlePhase.PlayerTurn or BattlePhase.Discarding;
-            buttons.Add(CreateButton("捨てる", () => Act(() => battle.DiscardSpecialCard(index)), canDiscard && !isChoosing, "small"));
+            bool canDiscard = Battle.Phase is BattlePhase.PlayerTurn or BattlePhase.Discarding;
+            buttons.Add(CreateButton("捨てる", () => Act(() => Battle.DiscardSpecialCard(index)), canDiscard && !isChoosing, "small", "discard"));
             buttons.Add(CreateButton("使う", () => BeginUse(index), canUse && !isChoosing, "small"));
             item.Add(buttons);
             return item;
@@ -161,50 +153,58 @@ namespace Sqen
         {
             VisualElement hand = root.Q("hand");
             hand.Clear();
-            for (int i = 0; i < battle.Hand.Count; i++)
+            for (int i = 0; i < Battle.Hand.Count; i++)
             {
                 int index = i;
-                Card card = battle.Hand[i];
+                Card card = Battle.Hand[i];
                 Button button = CreateButton(
-                    card.ToString(), () => ClickHand(index), battle.Phase == BattlePhase.PlayerTurn, "card");
-                button.EnableInClassList("red", card.Suit is Suit.Heart or Suit.Diamond);
+                    "", () => ClickHand(index), Battle.Phase == BattlePhase.PlayerTurn);
+                CardView.AddPlayingCard(button, card, database.CardSkin);
                 button.EnableInClassList("selected", selected.Contains(i));
                 hand.Add(button);
             }
         }
 
+        void RefreshItems()
+        {
+            VisualElement list = root.Q("items");
+            list.Clear();
+            if (Player.Items.Count == 0) list.Add(CreateLabel("なし", "item-empty"));
+            foreach (IGrouping<ItemData, ItemData> group in Player.Items.GroupBy(i => i))
+            {
+                ItemData item = group.Key;
+                VisualElement row = CreateBox("item");
+                VisualElement text = CreateBox("grow");
+                text.Add(CreateLabel($"{item.DisplayName} ×{group.Count()}", "item-name"));
+                text.Add(CreateLabel(item.Description, "note"));
+                row.Add(text);
+                bool canUse = Battle.Phase == BattlePhase.PlayerTurn && !isChoosing;
+                row.Add(CreateButton("使う", () => Act(() => Battle.UseItem(item)), canUse, "small"));
+                list.Add(row);
+            }
+        }
+
         void RefreshButtons()
         {
-            bool canAct = battle.Phase == BattlePhase.PlayerTurn && !isChoosing;
+            bool canAct = Battle.Phase == BattlePhase.PlayerTurn && !isChoosing;
             root.Q("attack").SetEnabled(canAct);
-            root.Q("generate").SetEnabled(canAct && battle.CanGenerate);
+            root.Q("generate").SetEnabled(canAct && Battle.CanGenerate);
             root.Q("defend").SetEnabled(canAct);
 
             var exchange = root.Q<Button>("exchange");
             int max = database.BattleConfig.MaxExchangeCards;
-            exchange.text = battle.ExchangesLeft > 0
-                ? $"選んだ {selected.Count} 枚を交換（残り {battle.ExchangesLeft} 回）"
+            exchange.text = Battle.ExchangesLeft > 0
+                ? $"選んだ {selected.Count} 枚を交換（残り {Battle.ExchangesLeft} 回）"
                 : "このターンはもう交換できません";
-            exchange.SetEnabled(canAct && battle.ExchangesLeft > 0 && selected.Count > 0 && selected.Count <= max);
+            exchange.SetEnabled(canAct && Battle.ExchangesLeft > 0 && selected.Count > 0 && selected.Count <= max);
         }
 
         void ShowPhasePrompt()
         {
-            switch (battle.Phase)
-            {
-                case BattlePhase.Discarding:
-                    ShowPrompt("特殊カードが上限を超えました、捨てる 1 枚を選んでください");
-                    break;
-                case BattlePhase.Won:
-                    ShowPrompt("勝利！", CreateButton("次の敵へ", StartBattle));
-                    break;
-                case BattlePhase.Lost:
-                    ShowPrompt("ゲームオーバー", CreateButton("最初から", StartRun));
-                    break;
-                default:
-                    root.Q("prompt").style.display = DisplayStyle.None;
-                    break;
-            }
+            if (Battle.Phase == BattlePhase.Discarding)
+                ShowPrompt("特殊カードが上限を超えました、捨てる 1 枚を選んでください");
+            else
+                root.SetVisible("prompt", false);
         }
 
         // ---- 入力 ----
@@ -223,7 +223,7 @@ namespace Sqen
         void BeginUse(int index)
         {
             selected.Clear();
-            foreach (CardEffect effect in player.SpecialCards[index].Effects)
+            foreach (CardEffect effect in Player.SpecialCards[index].Effects)
             {
                 switch (effect.kind)
                 {
@@ -244,14 +244,14 @@ namespace Sqen
             Use(index, null);
         }
 
-        void Use(int index, CardTarget target) => Act(() => battle.UseSpecialCard(index, target));
+        void Use(int index, CardTarget target) => Act(() => Battle.UseSpecialCard(index, target));
 
         void ChooseShift(int index)
         {
             ShowChoice("数字を変える手札を選んでください", handIndex =>
             {
                 Select(handIndex);
-                Card card = battle.Hand[handIndex];
+                Card card = Battle.Hand[handIndex];
                 ShowChoice($"{card} をどちらに変えますか", null,
                     CreateButton($"+1（{card.Shifted(1)}）", () => Use(index, new CardTarget { HandIndex = handIndex, Direction = 1 })),
                     CreateButton($"−1（{card.Shifted(-1)}）", () => Use(index, new CardTarget { HandIndex = handIndex, Direction = -1 })));
@@ -263,7 +263,7 @@ namespace Sqen
             ShowChoice("書き換える手札を選んでください", handIndex =>
             {
                 Select(handIndex);
-                ShowChoice($"{battle.Hand[handIndex]} を、どの手札と同じにしますか", sourceIndex =>
+                ShowChoice($"{Battle.Hand[handIndex]} を、どの手札と同じにしますか", sourceIndex =>
                 {
                     if (sourceIndex == handIndex) return;
                     Use(index, new CardTarget { HandIndex = handIndex, SourceIndex = sourceIndex });
@@ -279,13 +279,13 @@ namespace Sqen
 
         void ChooseEdits(int index, int max, Dictionary<int, Card> edits)
         {
-            string done = string.Join("、", edits.Select(e => $"{battle.Hand[e.Key]}→{e.Value}"));
+            string done = string.Join("、", edits.Select(e => $"{Battle.Hand[e.Key]}→{e.Value}"));
             Button confirm = CreateButton("決定", () => Use(index, new CardTarget { Edits = edits }), edits.Count > 0);
             ShowChoice($"変える手札を選んでください（{max} 枚まで）　{done}", handIndex =>
             {
                 if (!edits.ContainsKey(handIndex) && edits.Count >= max) return;
                 Select(handIndex);
-                ShowChoice($"{battle.Hand[handIndex]} のスートを選んでください", null, CreateSuitButtons(suit =>
+                ShowChoice($"{Battle.Hand[handIndex]} のスートを選んでください", null, CreateSuitButtons(suit =>
                 {
                     Button[] ranks = Enumerable.Range(Card.MinRank, Card.MaxRank).Select(rank =>
                         CreateButton(CardText.OfRank(rank), () =>
@@ -308,8 +308,8 @@ namespace Sqen
 
         void ShowPrompt(string text, params Button[] buttons)
         {
-            root.Q("prompt").style.display = DisplayStyle.Flex;
-            SetText("prompt-text", text);
+            root.SetVisible("prompt", true);
+            root.SetText("prompt-text", text);
             VisualElement area = root.Q("prompt-buttons");
             area.Clear();
             foreach (Button button in buttons) area.Add(button);
@@ -326,18 +326,5 @@ namespace Sqen
         static Button[] CreateSuitButtons(Action<Suit> onClick) =>
             ((Suit[])Enum.GetValues(typeof(Suit)))
                 .Select(suit => CreateButton(CardText.Of(suit), () => onClick(suit))).ToArray();
-
-        static Button CreateButton(string text, Action onClick, bool enabled = true, string className = null)
-        {
-            var button = new Button(onClick) { text = text };
-            if (className != null) button.AddToClassList(className);
-            button.SetEnabled(enabled);
-            return button;
-        }
-
-        void SetText(string elementName, string text) => root.Q<Label>(elementName).text = text;
-
-        void SetBar(string elementName, int value, int max) =>
-            root.Q(elementName).style.width = Length.Percent(100f * value / max);
     }
 }

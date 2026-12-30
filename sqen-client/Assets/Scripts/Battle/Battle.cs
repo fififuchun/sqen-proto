@@ -116,6 +116,19 @@ namespace Sqen
             LogIfWon();
         }
 
+        /// <summary>行動を使わず、1ターンに何個でも使える。</summary>
+        public void UseItem(ItemData item)
+        {
+            RequirePlayerTurn();
+            if (!Player.Items.Contains(item)) throw new InvalidOperationException("持っていないアイテムです");
+            foreach (CardEffect effect in item.Effects) ValidateTarget(effect, null);
+
+            Player.RemoveItem(item);
+            log.Add($"「{item.DisplayName}」を使った");
+            foreach (CardEffect effect in item.Effects) Apply(effect, null);
+            LogIfWon();
+        }
+
         public void DiscardSpecialCard(int index)
         {
             if (Phase != BattlePhase.PlayerTurn && Phase != BattlePhase.Discarding)

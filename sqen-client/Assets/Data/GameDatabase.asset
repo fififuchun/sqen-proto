@@ -39,3 +39,10 @@ MonoBehaviour:
   enemies:
   - {fileID: 11400000, guid: 03876fbf522814d3aa9e9c3435587514, type: 2}
   - {fileID: 11400000, guid: d684842fbdf33427db16dcba8f4e6945, type: 2}
+  loopEnemy: {fileID: 11400000, guid: 03876fbf522814d3aa9e9c3435587514, type: 2}
+  items:
+  - {fileID: 11400000, guid: b961556577de749928ce218d8881ed02, type: 2}
+  - {fileID: 11400000, guid: ac9b0d2e46af5407782478393b7fb085, type: 2}
+  - {fileID: 11400000, guid: f7930523db5cb40008ca2e91d299d7c1, type: 2}
+  - {fileID: 11400000, guid: 1a2907e927d18486cbce822f65979a9f, type: 2}
+  cardSkin: {fileID: 11400000, guid: 3283c096edd5a4d1fb168eecab4555cc, type: 2}

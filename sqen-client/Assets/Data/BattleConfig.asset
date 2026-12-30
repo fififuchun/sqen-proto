@@ -22,3 +22,7 @@ MonoBehaviour:
   defendMultiplier: 0.5
   garbageCard: {fileID: 11400000, guid: 09a4f26eabb2a4515a94a66ae8042c59, type: 2}
   mainRoleRate: 0.6
+  synthesisUpgradeRate: 0.5
+  materialSynthesisMainRate: 0.6
+  itemRewardInterval: 2
+  itemOfferCount: 3

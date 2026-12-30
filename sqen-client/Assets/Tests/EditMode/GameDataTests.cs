@@ -50,5 +50,30 @@ namespace Sqen.Tests
                 Assert.That(database.SpecialCards.Any(c => c.Rarity == rarity && c.Role == CardRole.Support), rarity.ToString());
             }
         }
+
+        [Test]
+        public void 特殊カードのIDは重複せず効果文がある()
+        {
+            Assert.That(database.SpecialCards.Select(c => c.Id), Is.Unique);
+            Assert.That(database.SpecialCards.Select(c => c.Id), Has.None.Empty);
+            Assert.That(database.SpecialCards.Select(c => c.Description), Has.None.Empty);
+        }
+
+        [Test]
+        public void アイテムは4種で手札を選ぶ効果を持たない()
+        {
+            Assert.That(database.Items, Has.None.Null);
+            Assert.That(database.Items.Select(i => i.DisplayName), Is.Unique);
+            Assert.That(database.Items.Count, Is.EqualTo(4));
+            Assert.That(database.Items.SelectMany(i => i.Effects).Select(e => e.kind), Has.None.Matches<EffectKind>(
+                k => k is EffectKind.ShiftRank or EffectKind.CopyCard or EffectKind.UnifySuit or EffectKind.FreeEdit));
+        }
+
+        [Test]
+        public void 小ループの敵とカードの見た目が設定されている()
+        {
+            Assert.That(database.LoopEnemy, Is.Not.Null);
+            Assert.That(database.CardSkin, Is.Not.Null);
+        }
     }
 }

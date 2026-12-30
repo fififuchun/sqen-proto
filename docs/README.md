@@ -20,12 +20,14 @@
 | ファイル | 内容 |
 | --- | --- |
 | [contest.md](contest.md) | SQUARE ENIX GAME CONTEST 2026 の締め切り・提出物・規約 |
+| [scope.md](scope.md) | 1/15 までに作る小ループの範囲とテストチェックリスト |
 | [game-flow.md](game-flow.md) | 1ランの流れ、マップ、各マス |
 | [battle.md](battle.md) | バトルの流れ、役と基礎ダメージ、主人公 |
 | [special-cards.md](special-cards.md) | 特殊カード 20種＋素材1種 |
 | [synthesis.md](synthesis.md) | 特殊カードの合成とカード生成の確率 |
 | [enemies.md](enemies.md) | 1面・2面の敵、2面の主人公の変化 |
 | [items.md](items.md) | アイテム 4種 |
+| [visual.md](visual.md) | 画面サイズ、トーン、仮の色とフォント |
 | [open-questions.md](open-questions.md) | まだ決まっていないこと・食い違い |
 | [decision.md](decision.md) | 確認が取れる前に、実装のために仮で決めたこと |
 
