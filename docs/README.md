@@ -27,6 +27,7 @@
 | [enemies.md](enemies.md) | 1面・2面の敵、2面の主人公の変化 |
 | [items.md](items.md) | アイテム 4種 |
 | [open-questions.md](open-questions.md) | まだ決まっていないこと・食い違い |
+| [decision.md](decision.md) | 確認が取れる前に、実装のために仮で決めたこと |
 
 ## 開発の前提
 
