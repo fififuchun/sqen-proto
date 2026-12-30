@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd76f3ed187154ed78edd4e76f3cac66, type: 3}
+  m_Name: FrenzyDance
+  m_EditorClassIdentifier: Sqen.Game::Sqen.SpecialCardData
+  displayName: "\u72C2\u4E71\u306E\u821E"
+  description: "\u6B21\u306E\u5F79 2.5 \u500D\uFF08\u91CD\u306D\u304C\u3051\u53EF\uFF09"
+  rarity: 3
+  role: 1
+  exclusiveGroup: 0
+  effects:
+  - kind: 1
+    value: 2.5
+    turns: 0
+    ignoresRestriction: 0

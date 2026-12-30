@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42889b8f45a654d1787c0f94d77e3f8d, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: Sqen.Game::Sqen.GameDatabase
+  battleConfig: {fileID: 11400000, guid: a5cda4aefdcc84176996a40cc6a73c22, type: 2}
+  handRankTable: {fileID: 11400000, guid: 9b0997fdd79a24011b56d994b0fee73f, type: 2}
+  specialCards:
+  - {fileID: 11400000, guid: 09a4f26eabb2a4515a94a66ae8042c59, type: 2}
+  - {fileID: 11400000, guid: cd9f93234961a43ee9da02232de8bea3, type: 2}
+  - {fileID: 11400000, guid: 58b14d6e399784a5a8d40a956f907107, type: 2}
+  - {fileID: 11400000, guid: 73ba863800d9e49088eeb1ce8346a6a0, type: 2}
+  - {fileID: 11400000, guid: dee4fe02c60624b3097114848efe017d, type: 2}
+  - {fileID: 11400000, guid: 46abd61b061fa4e8f979b24bf6385ebf, type: 2}
+  - {fileID: 11400000, guid: 4e740d4345a84416fb54fc910acd99e4, type: 2}
+  - {fileID: 11400000, guid: f78579e35b8804b5893fdca473c25235, type: 2}
+  - {fileID: 11400000, guid: 25b8b6007e97c490788605225e14f25e, type: 2}
+  - {fileID: 11400000, guid: 1c0c566589af649539b12575aa65d8ce, type: 2}
+  - {fileID: 11400000, guid: a0d2341ed373f4b26816d9c3cc5596f5, type: 2}
+  - {fileID: 11400000, guid: 42b5f02d107b44353ab9533dd196dc59, type: 2}
+  - {fileID: 11400000, guid: 7468114b6e8604dc4a4a8c0be828148c, type: 2}
+  - {fileID: 11400000, guid: 4f12d5b239b74426ea4ee3331a7fc1b1, type: 2}
+  - {fileID: 11400000, guid: aa13d626c30344b0ebc04a96f897e088, type: 2}
+  - {fileID: 11400000, guid: 9ca1ad1a6e9754495b424eeb4419bb1a, type: 2}
+  - {fileID: 11400000, guid: 51a1f0944e9574398982d6f9b3dab16f, type: 2}
+  - {fileID: 11400000, guid: 8525f8138721a4bb1b58a75e0fe9503e, type: 2}
+  - {fileID: 11400000, guid: eea66eedb8f0048569e9b1512442ffa2, type: 2}
+  - {fileID: 11400000, guid: 0747d438798544cb8b612aaf8d6ad16c, type: 2}
+  - {fileID: 11400000, guid: b5b38be5044c4438d991acac6dc3c955, type: 2}
+  enemies:
+  - {fileID: 11400000, guid: 03876fbf522814d3aa9e9c3435587514, type: 2}
+  - {fileID: 11400000, guid: d684842fbdf33427db16dcba8f4e6945, type: 2}

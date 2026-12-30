@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd76f3ed187154ed78edd4e76f3cac66, type: 3}
+  m_Name: JackTheRipper
+  m_EditorClassIdentifier: Sqen.Game::Sqen.SpecialCardData
+  displayName: "\u5207\u308A\u88C2\u304D\u30B8\u30E3\u30C3\u30AF"
+  description: "\u76F4\u63A5 22 \u30C0\u30E1\u30FC\u30B8\uFF08\u5076\u5947\u30FB\u7CF8\u3092\u7121\u8996\uFF09"
+  rarity: 2
+  role: 1
+  exclusiveGroup: 2
+  effects:
+  - kind: 3
+    value: 22
+    turns: 0
+    ignoresRestriction: 1

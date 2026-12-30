@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd76f3ed187154ed78edd4e76f3cac66, type: 3}
+  m_Name: SuitDecree
+  m_EditorClassIdentifier: Sqen.Game::Sqen.SpecialCardData
+  displayName: "\u30B9\u30FC\u30C8\u306E\u52C5\u4EE4"
+  description: "\u624B\u672D 5 \u679A\u3092\u540C\u3058\u30B9\u30FC\u30C8\u306B\u305D\u308D\u3048\u308B"
+  rarity: 3
+  role: 2
+  exclusiveGroup: 3
+  effects:
+  - kind: 6
+    value: 0
+    turns: 0
+    ignoresRestriction: 0

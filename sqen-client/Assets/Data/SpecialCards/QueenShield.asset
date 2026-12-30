@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd76f3ed187154ed78edd4e76f3cac66, type: 3}
+  m_Name: QueenShield
+  m_EditorClassIdentifier: Sqen.Game::Sqen.SpecialCardData
+  displayName: "\u5973\u738B\u306E\u76FE"
+  description: "3T \u306E\u9593\u3001\u88AB\u30C0\u30E1\u30FC\u30B8\u3092 1 \u56DE\u7121\u52B9\u3001HP \u5168\u56DE\u5FA9"
+  rarity: 4
+  role: 2
+  exclusiveGroup: 4
+  effects:
+  - kind: 9
+    value: 1
+    turns: 3
+    ignoresRestriction: 0
+  - kind: 12
+    value: 1
+    turns: 0
+    ignoresRestriction: 0

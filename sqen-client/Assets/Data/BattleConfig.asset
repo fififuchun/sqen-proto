@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5856dcd8cba7b4690955cfabf6660ab9, type: 3}
+  m_Name: BattleConfig
+  m_EditorClassIdentifier: Sqen.Game::Sqen.BattleConfig
+  playerMaxHp: 50
+  specialCardLimit: 6
+  initialSpecialCards:
+  - {fileID: 11400000, guid: cd9f93234961a43ee9da02232de8bea3, type: 2}
+  - {fileID: 11400000, guid: dee4fe02c60624b3097114848efe017d, type: 2}
+  exchangesPerTurn: 1
+  maxExchangeCards: 5
+  defendMultiplier: 0.5
+  garbageCard: {fileID: 11400000, guid: 09a4f26eabb2a4515a94a66ae8042c59, type: 2}
+  mainRoleRate: 0.6

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd76f3ed187154ed78edd4e76f3cac66, type: 3}
+  m_Name: CaterpillarSoup
+  m_EditorClassIdentifier: Sqen.Game::Sqen.SpecialCardData
+  displayName: "\u828B\u866B\u30B9\u30FC\u30D7"
+  description: "\u6575\u306E\u884C\u52D5\u3092 3T \u9045\u5EF6\u3001HP \u534A\u5206\u56DE\u5FA9"
+  rarity: 3
+  role: 2
+  exclusiveGroup: 4
+  effects:
+  - kind: 10
+    value: 0
+    turns: 3
+    ignoresRestriction: 0
+  - kind: 12
+    value: 0.5
+    turns: 0
+    ignoresRestriction: 0

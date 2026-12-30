@@ -1,0 +1,10 @@
+{
+    "name": "Sqen.Game.Tests",
+    "rootNamespace": "Sqen.Tests",
+    "references": ["Sqen.Game", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

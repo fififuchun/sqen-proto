@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd76f3ed187154ed78edd4e76f3cac66, type: 3}
+  m_Name: TeacupHealing
+  m_EditorClassIdentifier: Sqen.Game::Sqen.SpecialCardData
+  displayName: "\u30C6\u30A3\u30FC\u30AB\u30C3\u30D7\u306E\u7652\u3084\u3057"
+  description: "HP +15\u30011T \u306E\u9593\u3001\u88AB\u30C0\u30E1\u30FC\u30B8 5 \u5272\u6E1B"
+  rarity: 2
+  role: 2
+  exclusiveGroup: 4
+  effects:
+  - kind: 11
+    value: 15
+    turns: 0
+    ignoresRestriction: 0
+  - kind: 8
+    value: 0.5
+    turns: 1
+    ignoresRestriction: 0

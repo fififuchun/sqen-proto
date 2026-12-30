@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f794b53e231d64f3b9b69ce4aab18fa5, type: 3}
+  m_Name: HandRankTable
+  m_EditorClassIdentifier: Sqen.Game::Sqen.HandRankTable
+  entries:
+  - rank: 0
+    displayName: "\u30CF\u30A4\u30AB\u30FC\u30C9\uFF08\u30D6\u30BF\uFF09"
+    baseDamage: 5
+    generation:
+      g: 100
+      c: 0
+      r: 0
+      sr: 0
+      ssr: 0
+  - rank: 1
+    displayName: "\u30EF\u30F3\u30DA\u30A2"
+    baseDamage: 12
+    generation:
+      g: 0
+      c: 95
+      r: 5
+      sr: 0
+      ssr: 0
+  - rank: 2
+    displayName: "\u30C4\u30FC\u30DA\u30A2"
+    baseDamage: 20
+    generation:
+      g: 0
+      c: 70
+      r: 28
+      sr: 2
+      ssr: 0
+  - rank: 3
+    displayName: "\u30B9\u30EA\u30FC\u30AB\u30FC\u30C9"
+    baseDamage: 28
+    generation:
+      g: 0
+      c: 45
+      r: 50
+      sr: 5
+      ssr: 0
+  - rank: 4
+    displayName: "\u30B9\u30C8\u30EC\u30FC\u30C8"
+    baseDamage: 38
+    generation:
+      g: 0
+      c: 20
+      r: 60
+      sr: 19
+      ssr: 1
+  - rank: 5
+    displayName: "\u30D5\u30E9\u30C3\u30B7\u30E5"
+    baseDamage: 42
+    generation:
+      g: 0
+      c: 15
+      r: 60
+      sr: 23
+      ssr: 2
+  - rank: 6
+    displayName: "\u30D5\u30EB\u30CF\u30A6\u30B9"
+    baseDamage: 55
+    generation:
+      g: 0
+      c: 0
+      r: 35
+      sr: 55
+      ssr: 10
+  - rank: 7
+    displayName: "\u30D5\u30A9\u30FC\u30AB\u30FC\u30C9"
+    baseDamage: 70
+    generation:
+      g: 0
+      c: 0
+      r: 10
+      sr: 50
+      ssr: 40
+  - rank: 8
+    displayName: "\u30B9\u30C8\u30EC\u30FC\u30C8\u30D5\u30E9\u30C3\u30B7\u30E5"
+    baseDamage: 100
+    generation:
+      g: 0
+      c: 0
+      r: 0
+      sr: 30
+      ssr: 70
+  - rank: 9
+    displayName: "\u30ED\u30A4\u30E4\u30EB SF"
+    baseDamage: 150
+    generation:
+      g: 0
+      c: 0
+      r: 0
+      sr: 10
+      ssr: 90

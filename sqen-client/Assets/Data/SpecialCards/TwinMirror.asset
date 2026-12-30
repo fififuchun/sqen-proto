@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd76f3ed187154ed78edd4e76f3cac66, type: 3}
+  m_Name: TwinMirror
+  m_EditorClassIdentifier: Sqen.Game::Sqen.SpecialCardData
+  displayName: "\u53CC\u5B50\u306E\u93E1"
+  description: "\u624B\u672D 1 \u679A\u3092\u5225\u306E\u624B\u672D 1 \u679A\u3068\u5168\u304F\u540C\u3058\u30AB\u30FC\u30C9\u306B\u3059\u308B"
+  rarity: 2
+  role: 2
+  exclusiveGroup: 3
+  effects:
+  - kind: 5
+    value: 0
+    turns: 0
+    ignoresRestriction: 0

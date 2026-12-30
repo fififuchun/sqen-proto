@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd76f3ed187154ed78edd4e76f3cac66, type: 3}
+  m_Name: Garbage
+  m_EditorClassIdentifier: Sqen.Game::Sqen.SpecialCardData
+  displayName: "\u30D6\u30BF\uFF08\u30AC\u30FC\u30D9\u30C3\u30B8\uFF09"
+  description: "\u5358\u4F53\u4F7F\u7528\u4E0D\u53EF\u30012 \u679A\u5408\u6210\u7528"
+  rarity: 0
+  role: 0
+  exclusiveGroup: 0
+  effects: []

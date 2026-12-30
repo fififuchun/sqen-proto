@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Battle.uss" />
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement class="main">
+            <ui:VisualElement class="panel side">
+                <ui:Label name="special-title" class="title" />
+                <ui:ScrollView name="special-list" class="grow" />
+            </ui:VisualElement>
+            <ui:VisualElement class="center">
+                <ui:VisualElement class="panel enemy">
+                    <ui:Label name="enemy-name" class="enemy-name" />
+                    <ui:VisualElement class="bar"><ui:VisualElement name="enemy-hp-fill" class="bar-fill enemy-fill" /></ui:VisualElement>
+                    <ui:Label name="enemy-hp" />
+                    <ui:Label name="enemy-action" class="warning" />
+                </ui:VisualElement>
+                <ui:VisualElement class="panel forecast">
+                    <ui:Label name="rank" class="rank" />
+                    <ui:Label name="damage" class="damage" />
+                    <ui:Label name="buff" class="note" />
+                </ui:VisualElement>
+                <ui:VisualElement name="prompt" class="panel prompt">
+                    <ui:Label name="prompt-text" />
+                    <ui:VisualElement name="prompt-buttons" class="row wrap" />
+                </ui:VisualElement>
+                <ui:VisualElement name="actions" class="row">
+                    <ui:Button name="attack" text="攻撃" class="action" />
+                    <ui:Button name="generate" text="カード生成" class="action" />
+                    <ui:Button name="defend" text="防御" class="action" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="panel side">
+                <ui:Label name="player-hp" class="title" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="player-hp-fill" class="bar-fill player-fill" /></ui:VisualElement>
+                <ui:Label name="guard" class="note" />
+                <ui:ScrollView name="log" class="grow log" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="hand-area">
+            <ui:VisualElement name="hand" class="row" />
+            <ui:Button name="exchange" class="exchange" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
