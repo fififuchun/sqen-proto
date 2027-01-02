@@ -21,6 +21,7 @@
 | --- | --- |
 | [contest.md](contest.md) | SQUARE ENIX GAME CONTEST 2026 の締め切り・提出物・規約 |
 | [scope.md](scope.md) | 1/15 までに作る小ループの範囲とテストチェックリスト |
+| [tasks.md](tasks.md) | これから作るもの（1面のマップとボス） |
 | [game-flow.md](game-flow.md) | 1ランの流れ、マップ、各マス |
 | [battle.md](battle.md) | バトルの流れ、役と基礎ダメージ、主人公 |
 | [special-cards.md](special-cards.md) | 特殊カード 20種＋素材1種 |
